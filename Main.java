@@ -11,6 +11,9 @@ public class Main {
 
         Car[] nissanCars = getCarByBrend(allCars, "Nissan");
         System.out.println("Найдено Nissan: " + nissanCars.length);
+
+	Car[] oldToyotaCars = getCarByBrendAndYearOperational(allCars, "Toyota", 4);
+        System.out.println("Найдено Toyota старше 4  лет: " + oldToyotaCars.length);
     }
 
     public static Car[] getCarByBrend(Car[] cars, String brend) {
@@ -24,6 +27,29 @@ public class Main {
         int index = 0;
         for (int i = 0; i < cars.length; i++) {
             if (cars[i].getBrand().equals(brend)) {
+                result[index] = cars[i];
+                index++;
+            }
+        }
+        return result;
+    }
+   public static Car[] getCarByBrendAndYearOperational(Car[] cars, String brend, int years) {
+        int count = 0;
+        int currentYear = 2025;
+
+        for (int i = 0; i < cars.length; i++) {
+            int carAge = currentYear - cars[i].getYear();
+            if (cars[i].getBrand().equals(brend) && carAge > years) {
+                count++;
+            }
+        }
+
+        Car[] result = new Car[count];
+        int index = 0;
+
+        for (int i = 0; i < cars.length; i++) {
+            int carAge = currentYear - cars[i].getYear();
+            if (cars[i].getBrand().equals(brend) && carAge > years) {
                 result[index] = cars[i];
                 index++;
             }
